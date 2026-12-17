@@ -1,25 +1,38 @@
 .text {
     padding: 50px;
-    background-color: antiquewhite;
+    background-color: rgb(118, 116, 114);
     display: row;
     align-items: left;
     max-width: 350px;
-    height: 500px;
-    font-size: 30px;
+    height: 100vh;
+    font-size: 50px;
+    border: 3px inset rgb(0, 0, 0);
+    border-radius: 12px;
 
 
 }
 .buff {
     margin-top: 5px;
-    background-color: rgb(156, 84, 36);
+    background-color: rgb(170, 170, 170);
     height: 50px;
     width: 380px;
     
 }
 .layout {
     display: flex;
-    gap: 80px;
+    align-items: center;
+    min-height: 50vh;
+    gap: 150px;
 }
 .click {
     height: 400px;
+    width: 400px;
+    margin: auto;
+    border-radius: 20px;
+    
 }
+.amount {
+    color: black;
+    font-size: 40px;
+}
+
