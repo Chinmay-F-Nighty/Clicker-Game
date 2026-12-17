@@ -1,0 +1,27 @@
+.text {
+    padding: 50px;
+    background-color: antiquewhite;
+    display: row;
+    align-items: left;
+    max-width: 350px;
+    height: 500px;
+    font-size: 30px;
+
+
+}
+.buff {
+    margin-top: 5px;
+    background-color: rgb(156, 84, 36);
+    height: 50px;
+    width: 380px;
+    
+}
+.layout {
+    display: flex;
+    gap: 80px;
+}
+.click {
+    background-color: red;
+    width: 400px;
+    height: 400px;
+}
