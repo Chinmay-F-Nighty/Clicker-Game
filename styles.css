@@ -8,7 +8,7 @@ body {
     background-color: rgb(118, 116, 114);
     display: row;
     align-items: left;
-    max-width: 350px;
+    max-width: 500px;
     height: 100vh;
     font-size: 50px;
     border: 3px inset rgb(0, 0, 0);
@@ -16,19 +16,78 @@ body {
 
 
 }
+/* BUTTON/BUFF STUFF */
 .buff {
-    margin-top: 5px;
     background-color: rgb(170, 170, 170);
-    height: 50px;
-    width: 380px;
-    
+    border-radius: 8px;
+    min-height: 65px;
+    width: 440px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 25px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+
 }
+.buff .middle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+.buff .buffname {
+    font-weight: bold;
+}
+.buff .info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+}
+.owned {
+    border: 2px solid black;
+    padding: 10px;
+    color: white;
+    font-size: 15px;
+    white-space: nowrap;
+}
+.buff ul {
+    list-style-position: inside;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+}
+
 .layout {
     display: flex;
     align-items: center;
     min-height: 50vh;
     gap: 150px;
 }
+.btnrow {
+    display:flex; 
+    align-items: stretch;
+    width: fit-content'
+}
+.infotag { 
+    background-color: gray;
+    color:white;
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+    padding: 0 14px;
+    margin: 4px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 90px;
+    max-height: 75px;
+}
+/* BUTTON STUFF END*/
+
+/*Clicker*/
 .click {
     height: 400px;
     width: 400px;

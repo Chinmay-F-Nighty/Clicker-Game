@@ -6,6 +6,8 @@ let click_value = 1;
 let owned = 0;
 let owned1 = 0;
 
+
+
 function incrementFrag() {
     frag.innerHTML = parseFloat(frag.innerHTML) + click_value
 }
