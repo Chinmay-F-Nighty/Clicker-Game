@@ -1,3 +1,8 @@
+body {
+    background-color: gray;
+
+}
+
 .text {
     padding: 50px;
     background-color: rgb(118, 116, 114);
@@ -36,3 +41,11 @@
     font-size: 40px;
 }
 
+.click:hover {
+    opacity: 0.9px;
+    cursor: pointer;
+}
+.click:active {
+    opacity: 0.8px;
+    transform: scale(1.01)
+}

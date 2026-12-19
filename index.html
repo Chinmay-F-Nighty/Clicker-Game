@@ -12,11 +12,11 @@
         <div class = "text">
             PHANTOM FRAG CLICKER
             
-            <button class = "buff">
-                Another Code typer.
+            <button class = "buff" onclick = "upgradeClick()">
+                Another Code typer. Owned: <span class = "upgrade"></span>
             </button>
-            <button class = "buff">
-                Clicker buff 2.
+            <button class = "buff" onclick = "upgradeClick1()">
+                3rd Hand. Owned: <span class = "upgrade1"></span>
             </button>
             <button class = "buff">
                 Clicker buff3
@@ -27,12 +27,11 @@
             
         </div>
         <div>
-            <div class = "amount">
-            Frags: 
-            </div>
-            <img src = "images/image.png" alt = "clicker" class = "click"></img>
+            <h1>Frag: <span class = "frag-amount">0</span></h1>
+            <img src = "images/image.png" alt = "clicker" class = "click" onclick = "incrementFrag()"></img>
         </div>
     </div>
     
+    <script src = "index.js"></script>
 </body>
 </html>
