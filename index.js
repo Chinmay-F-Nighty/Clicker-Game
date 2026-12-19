@@ -6,16 +6,34 @@ let click_value = 1;
 let owned = 0;
 let owned1 = 0;
 
+let buffbuttons = document.querySelectorAll('.buff')
+let upgbtn = buffbuttons[0]
+let upgbtn1 = buffbuttons[1]
+
+let cost = 100
+
+function buttons() {
+    let currentFrags = parseFloat(frag.innerHTML);
+
+    if (upgbtn) upgbtn.disabled = currentFrags < cost;
+}
 
 
 function incrementFrag() {
     frag.innerHTML = parseFloat(frag.innerHTML) + click_value
+    buttons();
 }
 
 function upgradeClick() {
-    click_value += 1;
-    owned += 1;
-    click_strength.innerHTML = owned;
+    let currentFrags = parseFloat(frag.innerHTML);
+
+    if (currentFrags >= cost) {
+        frag.innerHTML = currentFrags - cost;
+        click_value += 1;
+        owned += 1;
+        click_strength.innerHTML = owned;
+        buttons();
+    }
 }
 function upgradeClick1() {
     click_value += 10;
