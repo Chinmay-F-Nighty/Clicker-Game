@@ -4,6 +4,11 @@ let click_strength1 = document.querySelector('.upgrade1')
 let auto_strength = document.querySelector('.upgrade2')
 let auto_strength1 = document.querySelector('.upgrade3')
 
+let cost_value = document.querySelector(".cost")
+let cost_value1 = document.querySelector('.cost1')
+let cost_value2 = document.querySelector('.cost2')
+let cost_value3 = document. querySelector('.cost3')
+
 let click_value = 1;
 let auto_value = 0;
 
@@ -20,9 +25,10 @@ let upgbtn3 = buffbuttons[3]
 
 let cost = 100
 let cost1 = 500
-let cost2 = 1000
+let cost2 = 100
 let cost3 = 5000
 
+let price = 1.1;
 
 function buttons() {
     let currentFrags = parseFloat(frag.innerHTML);
@@ -47,6 +53,8 @@ function upgradeClick() {
         click_value += 1;
         owned += 1;
         click_strength.innerHTML = owned;
+        cost *= price;
+        cost_value.innerHTML = Math.round(parseFloat(cost_value.innerHTML) * price)
         buttons();
     }
 }
@@ -58,6 +66,8 @@ function upgradeClick1() {
         click_value += 10;
         owned1 += 1;
         click_strength1.innerHTML = owned1;
+        cost1 *= price;
+        cost_value1.innerHTML = Math.round(parseFloat(cost_value1.innerHTML) * price)
         buttons();
     }
 }
@@ -70,6 +80,8 @@ function upgradeAuto() {
         auto_value += 1;
         owned2 += 1;    
         auto_strength.innerHTML = owned2;
+        cost2 = Math.ceil(cost2 * price)
+        cost_value2.innerHTML = cost2;
         buttons();
     }
 }
@@ -81,6 +93,7 @@ function upgradeAuto1() {
         auto_value += 10;
         owned3 += 1;
         auto_strength.innerHTML = owned3;
+        cost3 += 100;
         buttons();
     }
 }
