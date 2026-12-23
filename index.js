@@ -30,14 +30,29 @@ let upgbtn4 = buffbuttons[4]
 let cost = 100
 let cost1 = 500
 let cost2 = 1000
-let cost3 = 50      
+let cost3 = 5000      
 let cost4 = 10000
 
 let price = 1.1;
 
+
+/* Perma Buttons */
 let locked = false;
+let perm_buff = document.querySelectorAll('.permanentbuff')
+let buff1 = permbuff[0]
 
+let permcost = 1000
+function permbuttons() {
+    let currentFrags = parseFloat(frag.innerHTML);
 
+    if (buff1) buff1.disables = currentFrags < permcost;
+}
+function upgradeClick() {
+    let currentFrags = parseFloat(frag.innerHTML);
+
+    if (currentFrags >= permcost) {
+        frag.inerHTML = currentFrags - permcost;
+    }}
 
 
 function buttons() {
@@ -46,14 +61,15 @@ function buttons() {
     if (upgbtn) upgbtn.disabled = currentFrags < cost;
     if (upgbtn1) upgbtn1.disabled = currentFrags < cost1;
     if (upgbtn2) upgbtn2.disabled = currentFrags < cost2;
-    if (upgbtn3) upgbtn3.disabled = currentFrags < cost3 || locked;
-    if (upgbtn4) upgbtn4.disabled= currentFrags < cost4 || locked;       
+    if (upgbtn3) upgbtn3.disabled = currentFrags < cost3;
+    if (upgbtn4) upgbtn4.disabled= currentFrags < cost4;       
 }
 
 
 function incrementFrag() {
     frag.innerHTML = parseFloat(frag.innerHTML) + click_value
     buttons();
+    permbuttons();
 }
 
 function upgradeClick() {
