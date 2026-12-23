@@ -3,11 +3,13 @@ let click_strength = document.querySelector('.upgrade')
 let click_strength1 = document.querySelector('.upgrade1')
 let auto_strength = document.querySelector('.upgrade2')
 let auto_strength1 = document.querySelector('.upgrade3')
+let auto_strength2 = document.querySelector('.upgrade4')
 
 let cost_value = document.querySelector(".cost")
 let cost_value1 = document.querySelector('.cost1')
 let cost_value2 = document.querySelector('.cost2')
 let cost_value3 = document. querySelector('.cost3')
+let cost_value4 = document.querySelector('.cost4')
 
 let click_value = 1;
 let auto_value = 0;
@@ -16,17 +18,20 @@ let owned = 0;
 let owned1 = 0;
 let owned2 = 0;
 let owned3 = 0;
+let owned4 = 0;
 
 let buffbuttons = document.querySelectorAll('.buff')
 let upgbtn = buffbuttons[0]
 let upgbtn1 = buffbuttons[1]
 let upgbtn2 = buffbuttons[2]
 let upgbtn3 = buffbuttons[3]
+let upgbtn4 = buffbuttons[4]
 
 let cost = 100
 let cost1 = 500
-let cost2 = 100
+let cost2 = 1000
 let cost3 = 5000
+let cost4 = 10000
 
 let price = 1.1;
 
@@ -37,6 +42,7 @@ function buttons() {
     if (upgbtn1) upgbtn1.disabled = currentFrags < cost1;
     if (upgbtn2) upgbtn2.disabled = currentFrags < cost2;
     if (upgbtn3) upgbtn3.disabled = currentFrags < cost3;
+    if (upgbtn4) upgbtn4.disables = currentFrags < cost4;
 }
 
 
@@ -93,10 +99,24 @@ function upgradeAuto1() {
         auto_value += 10;
         owned3 += 1;
         auto_strength.innerHTML = owned3;
-        cost3 += 100;
+        cost3 = Math.ceil(cost3 * price)
+        cost_value3.innerHTML = cost3;
         buttons();
     }
 }
+function upgradeAuto1() {
+    let currentFrags = parseFloat(frag.innerHTML);
+
+    if (currentFrags >= cost4) {
+        frag.innerHTML = currentFrags - cost4;
+        auto_value += 25;
+        owned4 += 1;
+        auto_strength.innerHTML = owned4;
+        cost4 += 100;
+        buttons();
+    }
+}
+
 setInterval(function() {
     if (auto_value > 0) {
         frag.innerHTML = parseFloat(frag.innerHTML) + auto_value;
