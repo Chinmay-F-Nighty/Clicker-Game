@@ -30,10 +30,15 @@ let upgbtn4 = buffbuttons[4]
 let cost = 100
 let cost1 = 500
 let cost2 = 1000
-let cost3 = 5000
+let cost3 = 50      
 let cost4 = 10000
 
 let price = 1.1;
+
+let locked = false;
+
+
+
 
 function buttons() {
     let currentFrags = parseFloat(frag.innerHTML);
@@ -41,8 +46,8 @@ function buttons() {
     if (upgbtn) upgbtn.disabled = currentFrags < cost;
     if (upgbtn1) upgbtn1.disabled = currentFrags < cost1;
     if (upgbtn2) upgbtn2.disabled = currentFrags < cost2;
-    if (upgbtn3) upgbtn3.disabled = currentFrags < cost3;
-    if (upgbtn4) upgbtn4.disables = currentFrags < cost4;
+    if (upgbtn3) upgbtn3.disabled = currentFrags < cost3 || locked;
+    if (upgbtn4) upgbtn4.disabled= currentFrags < cost4 || locked;       
 }
 
 
@@ -95,26 +100,29 @@ function upgradeAuto1() {
     let currentFrags = parseFloat(frag.innerHTML);
     
     if (currentFrags >= cost3) {
+        locked = true;
         frag.innerHTML = currentFrags - cost3;
         auto_value += 10;
         owned3 += 1;
-        auto_strength.innerHTML = owned3;
+        auto_strength1.innerHTML = owned3;
         cost3 = Math.ceil(cost3 * price)
         cost_value3.innerHTML = cost3;
         buttons();
     }
 }
-function upgradeAuto1() {
+function upgradeAuto2() {      
     let currentFrags = parseFloat(frag.innerHTML);
 
     if (currentFrags >= cost4) {
+        locked = true;
         frag.innerHTML = currentFrags - cost4;
         auto_value += 25;
         owned4 += 1;
-        auto_strength.innerHTML = owned4;
-        cost4 += 100;
+        auto_strength2.innerHTML = owned4;
+        cost4 = Math.ceil(cost4 * price)
+        cost_value4.innerHTML = cost4;  
         buttons();
-    }
+    }   
 }
 
 setInterval(function() {
