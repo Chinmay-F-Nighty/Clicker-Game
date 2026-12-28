@@ -82,7 +82,7 @@ button {
 .btnrow {
     display:flex; 
     align-items: stretch;
-    width: fit-content'
+    width: fit-content;
 }
 .infotag { 
     background-color: gray;

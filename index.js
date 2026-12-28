@@ -4,12 +4,14 @@ let click_strength1 = document.querySelector('.upgrade1')
 let auto_strength = document.querySelector('.upgrade2')
 let auto_strength1 = document.querySelector('.upgrade3')
 let auto_strength2 = document.querySelector('.upgrade4')
+let auto_strength3 = document.querySelector('.upgrade5')
 
 let cost_value = document.querySelector(".cost")
 let cost_value1 = document.querySelector('.cost1')
 let cost_value2 = document.querySelector('.cost2')
 let cost_value3 = document. querySelector('.cost3')
 let cost_value4 = document.querySelector('.cost4')
+let cost_value5 = document.querySelector('.cost5')
 
 let click_value = 1;
 let auto_value = 0;
@@ -22,6 +24,7 @@ let owned1 = 0;
 let owned2 = 0;
 let owned3 = 0;
 let owned4 = 0;
+let owned5 = 0;
 
 let buffbuttons = document.querySelectorAll('.buff')
 let upgbtn = buffbuttons[0]
@@ -29,12 +32,14 @@ let upgbtn1 = buffbuttons[1]
 let upgbtn2 = buffbuttons[2]
 let upgbtn3 = buffbuttons[3]
 let upgbtn4 = buffbuttons[4]
+let upgbtn5 = buffbuttons[5]
 
 let cost = 100
 let cost1 = 50
 let cost2 = 1000
 let cost3 = 5000      
 let cost4 = 10000
+let cost5 = 5
 
 let price = 1.1;
 
@@ -92,6 +97,7 @@ function buttons() {
     if (upgbtn2) upgbtn2.disabled = currentFrags < cost2;
     if (upgbtn3) upgbtn3.disabled = currentFrags < cost3;
     if (upgbtn4) upgbtn4.disabled= currentFrags < cost4;
+    if (upgbtn5) upgbtn5.disabled = currentFrags < cost5;
     
     
 }
@@ -169,7 +175,19 @@ function upgradeAuto2() {
         buttons();
     }   
 }
+function upgradeAuto3() {
+    let currentFrags = parseFloat(frag.innerHTML);
 
+    if (currentFrags >= cost5) {
+        frag.innerHTML = currentFRags - cost5;
+        auto_value += 50;
+        owned5 += 1;
+        auto_strength3.innerHTML = owned5;
+        cost5 = Math.ceil(cost5 * price)
+        cost_value5.innerHTML = cost5;
+        buttons();
+    }
+}
 setInterval(function() {
     if (auto_value > 0) {
         frag.innerHTML = parseFloat(frag.innerHTML) + auto_value;
