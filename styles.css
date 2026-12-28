@@ -13,12 +13,14 @@ body {
     display: row;
     align-items: left;
     max-width: 500px;
-    height: 100vh;
+    height: 80vh;
+    overflow-y: auto;
     font-size: 50px;
     border: 3px inset rgb(0, 0, 0);
     border-radius: 12px;
-
-
+}
+.text::-webkit-scrollbar {
+    width: 5px;
 }
 /* BUTTON/BUFF STUFF */
 .buff {
@@ -119,6 +121,7 @@ button {
     transform: scale(1.01)
 }
 footer {
+    margin-top: 10px;
     border: 2px solid black;
     background-color: gray;
     display: flex;
