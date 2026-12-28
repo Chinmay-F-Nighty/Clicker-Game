@@ -13,6 +13,9 @@ let cost_value4 = document.querySelector('.cost4')
 
 let click_value = 1;
 let auto_value = 0;
+let thirdhand_value = 0;
+let thirdhand_multi = 1;
+
 
 let owned = 0;
 let owned1 = 0;
@@ -28,7 +31,7 @@ let upgbtn3 = buffbuttons[3]
 let upgbtn4 = buffbuttons[4]
 
 let cost = 100
-let cost1 = 500
+let cost1 = 50
 let cost2 = 1000
 let cost3 = 5000      
 let cost4 = 10000
@@ -38,21 +41,47 @@ let price = 1.1;
 
 /* Perma Buttons */
 let locked = false;
-let perm_buff = document.querySelectorAll('.permanentbuff')
-let buff1 = permbuff[0]
+let locked1 = false;
 
-let permcost = 1000
+let perm_buff = document.querySelectorAll('.permanentbuff')
+let perm_buff1 = document.querySelectorAll('.permanentbuff1')
+
+let buff1 = perm_buff[0]
+let buff2 = perm_buff1[0]
+
+let permcost = 10
+let permcost1 = 100000
+
 function permbuttons() {
     let currentFrags = parseFloat(frag.innerHTML);
 
-    if (buff1) buff1.disables = currentFrags < permcost;
+    if (buff1) buff1.disabled = locked || currentFrags < permcost;
+    if (buff2) buff2.disabled = locked1 || currentFrags < permcost1;
 }
-function upgradeClick() {
+function permUpgrade1() {
     let currentFrags = parseFloat(frag.innerHTML);
+    if (locked === false) {
+        if (currentFrags >= permcost) {
+            frag.innerHTML = currentFrags - permcost;
+            thirdhand_multi *= 2;
+            locked = true;
+            permbuttons();
+        }
+    }
+}
+function permUpgrade2() {
+    let currentFrags = parseFloat(frag.innerHTML);
+    if (locked1 === false) {
+        if (currentFrags >= permcost1) {
+            frag.innerHTML = currentFrags - permcost1;
+            click_value *= 2;
+            locked1 = true;
+            permbuttons();
+        }
+    }
+}
 
-    if (currentFrags >= permcost) {
-        frag.inerHTML = currentFrags - permcost;
-    }}
+/*Normal Buttons */
 
 
 function buttons() {
@@ -62,12 +91,14 @@ function buttons() {
     if (upgbtn1) upgbtn1.disabled = currentFrags < cost1;
     if (upgbtn2) upgbtn2.disabled = currentFrags < cost2;
     if (upgbtn3) upgbtn3.disabled = currentFrags < cost3;
-    if (upgbtn4) upgbtn4.disabled= currentFrags < cost4;       
+    if (upgbtn4) upgbtn4.disabled= currentFrags < cost4;
+    
+    
 }
 
 
 function incrementFrag() {
-    frag.innerHTML = parseFloat(frag.innerHTML) + click_value
+    frag.innerHTML = parseFloat(frag.innerHTML) + click_value + (thirdhand_value * thirdhand_multi);
     buttons();
     permbuttons();
 }
@@ -90,7 +121,7 @@ function upgradeClick1() {
     
     if (currentFrags >= cost1) {
         frag.innerHTML = currentFrags - cost1;
-        click_value += 10;
+        thirdhand_value += 10;    
         owned1 += 1;
         click_strength1.innerHTML = owned1;
         cost1 *= price;
@@ -116,7 +147,6 @@ function upgradeAuto1() {
     let currentFrags = parseFloat(frag.innerHTML);
     
     if (currentFrags >= cost3) {
-        locked = true;
         frag.innerHTML = currentFrags - cost3;
         auto_value += 10;
         owned3 += 1;
@@ -130,7 +160,6 @@ function upgradeAuto2() {
     let currentFrags = parseFloat(frag.innerHTML);
 
     if (currentFrags >= cost4) {
-        locked = true;
         frag.innerHTML = currentFrags - cost4;
         auto_value += 25;
         owned4 += 1;
@@ -145,7 +174,9 @@ setInterval(function() {
     if (auto_value > 0) {
         frag.innerHTML = parseFloat(frag.innerHTML) + auto_value;
         buttons();
+        permbuttons();
     }
 }, 250);
 
 buttons();
+permbuttons();
