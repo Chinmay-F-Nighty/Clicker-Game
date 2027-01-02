@@ -17,6 +17,8 @@ let click_value = 1;
 let auto_value = 0;
 let thirdhand_value = 0;
 let thirdhand_multi = 1;
+let agent_value = 0;
+let agent_multi = 1;
 
 
 let owned = 0;
@@ -39,7 +41,7 @@ let cost1 = 50
 let cost2 = 1000
 let cost3 = 5000      
 let cost4 = 10000
-let cost5 = 5
+let cost5 = 50000
 
 let price = 1.1;
 
@@ -55,7 +57,7 @@ let buff1 = perm_buff[0]
 let buff2 = perm_buff1[0]
 
 let permcost = 10
-let permcost1 = 100000
+let permcost1 = 10
 
 function permbuttons() {
     let currentFrags = parseFloat(frag.innerHTML);
@@ -79,7 +81,7 @@ function permUpgrade2() {
     if (locked1 === false) {
         if (currentFrags >= permcost1) {
             frag.innerHTML = currentFrags - permcost1;
-            click_value *= 2;
+            agent_multi *= 1.5;
             locked1 = true;
             permbuttons();
         }
@@ -141,7 +143,7 @@ function upgradeAuto() {
 
     if (currentFrags >= cost2) {
         frag.innerHTML = currentFrags - cost2;
-        auto_value += 1;
+        agent_value += 5;
         owned2 += 1;    
         auto_strength.innerHTML = owned2;
         cost2 = Math.ceil(cost2 * price)
@@ -179,7 +181,7 @@ function upgradeAuto3() {
     let currentFrags = parseFloat(frag.innerHTML);
 
     if (currentFrags >= cost5) {
-        frag.innerHTML = currentFRags - cost5;
+        frag.innerHTML = currentFrags - cost5;
         auto_value += 50;
         owned5 += 1;
         auto_strength3.innerHTML = owned5;
@@ -189,8 +191,8 @@ function upgradeAuto3() {
     }
 }
 setInterval(function() {
-    if (auto_value > 0) {
-        frag.innerHTML = parseFloat(frag.innerHTML) + auto_value;
+    if (auto_value > 0 || agent_value > 0) {
+        frag.innerHTML = parseFloat(frag.innerHTML) + auto_value + (agent_value * agent_multi);
         buttons();
         permbuttons();
     }
